@@ -84,7 +84,7 @@ a{color:var(--blue-deep)}
 .home-title{font-size:clamp(17px,2.2vw,22px);font-weight:700;letter-spacing:.01em;line-height:1.3}
 .brand-sub{color:var(--muted);font-size:13px;line-height:1.45}
 .home-tools{display:flex;align-items:center;gap:8px}
-.tool-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:14.5px;font-weight:600;transition:background-color .18s,border-color .18s,transform .12s}
+.tool-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card);font-size:14.5px;font-weight:600;transition:background-color .18s,border-color .18s,transform .12s}
 .tool-btn:hover{background:var(--blue-soft);border-color:var(--blue)}
 .tool-btn:active{transform:scale(.96)}
 .tool-btn svg{width:20px;height:20px;color:var(--blue-deep)}
@@ -226,7 +226,7 @@ a{color:var(--blue-deep)}
 .question-card[data-state="wrong"]{border-color:#EDC0B9}
 .question-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .question-num{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;font-weight:600}
-.num-pill{display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border-radius:11px;background:var(--tone-soft);color:var(--tone-deep);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.num-pill{display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;padding:0;border-radius:50%;background:var(--tone-soft);color:var(--tone-deep);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 .question-meta{flex:1;min-width:0;color:var(--muted);font-size:12.5px;line-height:1.45;text-align:right}
 .question-tools{display:flex;align-items:center;gap:4px;margin-left:auto}
 .question-text{margin:0 0 18px;font-size:18px;font-weight:600;line-height:1.65;white-space:pre-line}
@@ -235,7 +235,7 @@ a{color:var(--blue-deep)}
 .answer-option{min-height:56px;transition:background-color .16s,border-color .16s,transform .1s}
 .answer-option:hover:not(:disabled){background:var(--blue-soft);border-color:#B6C7DB}
 .answer-option:active:not(:disabled){transform:scale(.993)}
-.letter{width:29px;height:29px;flex:0 0 auto;display:grid;place-items:center;border-radius:9px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-strong);font-size:14px;font-weight:700;line-height:1;margin-top:-1px}
+.letter{width:29px;height:29px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-strong);font-size:14px;font-weight:700;line-height:1;margin-top:-1px}
 .option-copy,.review-option>span:last-child{flex:1;min-width:0}
 .answer-option.selected,.answer-option.selected:hover{background:var(--blue-soft);border-color:var(--blue)}
 .answer-option.selected .letter{background:var(--blue-deep);color:#fff;box-shadow:none}
@@ -273,13 +273,11 @@ a{color:var(--blue-deep)}
 .question-nav{position:fixed;z-index:25;left:50%;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;width:min(828px,calc(100% - 24px));padding:0 6px 0 16px;border:1px solid var(--line-strong);border-radius:20px;background:rgba(255,255,255,.97);box-shadow:0 14px 34px -14px rgba(41,55,71,.34)}
 .nav-label{flex:0 0 auto;padding-right:10px;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
 .nav-scroll{position:relative;flex:1;min-width:0;display:flex;gap:6px;padding:9px 6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
-.nav-number{position:relative;flex:0 0 auto;width:38px;height:38px;padding:0;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .16s,border-color .16s}
+.nav-number{position:relative;flex:0 0 auto;width:38px;height:38px;padding:0;border:1.5px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;transition:background-color .16s,border-color .16s}
 .nav-number:hover{border-color:var(--blue)}
 .nav-number.answered{background:#CDDAEA;border-color:var(--blue)}
 .nav-number.correct{background:#CBE7D5;border-color:var(--ok);color:var(--ok-deep)}
 .nav-number.wrong{background:#F8D3CC;border-color:var(--no);color:var(--no-deep)}
-.nav-number.correct::after,.nav-number.wrong::after{content:"✓";position:absolute;right:3px;bottom:2px;font-size:8px;line-height:1;font-weight:700}
-.nav-number.wrong::after{content:"✕"}
 .nav-number.current{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 body:has(.session-page) .site-footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 
@@ -311,13 +309,13 @@ body:has(.session-page) .site-footer{padding-bottom:calc(92px + env(safe-area-in
 .answer-map h2{font-size:17px}
 .answer-map>p{color:var(--muted);font-size:13.5px}
 .map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin:14px 0 12px}
-.map-cell{height:40px;padding:0;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);font-size:13.5px;font-weight:600;transition:transform .15s}
+.map-cell{width:40px;height:40px;justify-self:center;padding:0;border:1.5px solid var(--line-strong);border-radius:50%;background:var(--bg);font-size:13.5px;font-weight:600;transition:transform .15s}
 .map-cell:hover{transform:translateY(-2px)}
 .map-cell.right{background:#CBE7D5;border-color:var(--ok);color:var(--ok-deep)}
 .map-cell.wrong{background:#F8D3CC;border-color:var(--no);color:var(--no-deep);border-radius:50%}
 .map-legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:13px}
 .map-legend span{display:inline-flex;align-items:center;gap:7px}
-.map-legend i{width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line-strong);background:var(--bg)}
+.map-legend i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--bg)}
 .map-legend i.right{background:#CBE7D5;border-color:var(--ok)}
 .map-legend i.wrong{background:#F8D3CC;border-color:var(--no);border-radius:50%}
 .result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}
@@ -385,6 +383,7 @@ mark.sx-hit{padding:0 2px;border-radius:4px;background:#F3E39B;color:var(--ink)}
 .prac-a p{margin:8px 0;max-width:72ch}
 .prac-a p:not(.prac-h){padding-left:15px}
 .prac-a .prac-h{margin-top:16px;padding-left:12px;border-left:3px solid var(--tone);font-weight:600}
+.prac-wrap[data-tone="ancd"] .prac-a .prac-h{font-weight:400}
 .pts{padding:2px 8px;border-radius:99px;background:var(--tone-soft);color:var(--tone-deep);font-size:12.5px;font-weight:600;white-space:nowrap}
 .prac-a .legal-note{margin-top:18px}
 
@@ -524,7 +523,7 @@ mark.sx-hit{padding:0 2px;border-radius:4px;background:#F3E39B;color:var(--ink)}
   .prac-wrap{padding:calc(12px + env(safe-area-inset-top,0px)) 12px 28px}
   .prac-top{padding:16px;border-radius:var(--r-lg)}
   .prac-q{gap:10px;padding:14px 12px}
-  .prac-q .num-pill{min-width:32px;height:32px;padding:0 8px;font-size:13.5px}
+  .prac-q .num-pill{width:32px;height:32px;padding:0;font-size:13.5px}
   .prac-chev{width:24px;height:24px}
   .prac-a{padding:4px 14px 16px}
   .prac-tools .btn{padding:8px 12px;font-size:13.5px}
@@ -828,24 +827,21 @@ function renderHome(){
   }
   const setLinks=[{id:'common',name:'Phần Chung',sections:['I']},...GROUPS].map(g=>`<a class="set-link" href="#grp-${g.id}" data-goto data-tone="${g.id}"><span class="pick-icon">${g.id==='common'?ICON.layers:ICON[g.id]}</span><span><strong>${g.name}</strong><small>${packCount(g.sections)} bộ câu hỏi</small></span><span class="pick-go">Chọn bộ ${ICON.arrow}</span></a>`).join('');
   const examPicks=GROUPS.map(g=>`<button type="button" class="exam-pick" data-exam="${g.id}" data-tone="${g.id}" aria-label="Vào thi ${g.name}, ${g.full}: ${EXAM_COUNT} câu trong ${EXAM_MINUTES} phút"><span class="pick-icon">${ICON[g.id]}</span><span><strong>${g.name}</strong><small>${g.full}</small></span><span class="pick-go">Vào thi ${ICON.arrow}</span></button>`).join('');
-  const categoryCards=GROUPS.map(g=>`<article class="category-card" data-tone="${g.id}"><span class="category-icon">${ICON[g.id]}</span><h3>${g.name}</h3><p class="category-full">${g.full}</p><p class="category-desc">${GROUP_DESC[g.id]}</p><ul class="category-facts"><li>${g.sections.length} phần</li><li>${questionCount(g.sections)} câu hỏi</li><li>${packCount(g.sections)} bộ</li>${g.practice?`<li>${PRACTICE[g.practice].length} tình huống</li>`:''}</ul><a class="btn" href="#grp-${g.id}" data-goto aria-label="Xem bộ câu hỏi ${g.name}">Xem bộ câu hỏi</a></article>`).join('');
   const groupBlocks=GROUPS.map(g=>`<div class="group-head" id="grp-${g.id}" data-tone="${g.id}"><span class="group-dot">${ICON[g.id]}</span><h3>Nhóm ${g.name}</h3><span class="group-full">${g.full}</span></div><div class="section-list">${g.sections.map(id=>secCard(idx(id),g.id)).join('')}</div>`).join('');
   const pracCards=Object.keys(PRAC_META).map(k=>`<article class="practice-card" data-tone="${k}"><span class="category-icon">${ICON.clipboard}</span><div class="practice-copy"><h3>${PRAC_META[k].part} · ${PRAC_META[k].name}</h3><p>${PRACTICE[k].length} câu hỏi tình huống kèm đáp án</p></div><button type="button" class="btn btn-soft" data-prac="${k}">Thực hành</button></article>`).join('');
   app.innerHTML=`<div class="home-wrap">
-    <header class="home-header"><div class="brand"><div class="brand-mark">${ICON.logo}</div><div class="brand-text"><h1 class="home-title">ÔN THI NĂNG ĐỊNH ANHK</h1><p class="brand-sub"><span class="brand-platform">Nền tảng ôn thi an ninh hàng không · </span>CACK CHKQT Tân Sơn Nhất</p></div></div><div class="home-tools"><button type="button" class="tool-btn" id="openSearch" title="Tìm kiếm câu hỏi">${ICON.search}<span class="tool-label">Tìm kiếm</span></button><button type="button" class="tool-btn" id="openBookmarks" title="Câu hỏi đã đánh dấu">${ICON.bookmark}<span class="tool-label">Đã đánh dấu</span><span class="tool-badge" id="bmBadge"${bookmarks.length?'':' hidden'}>${bookmarks.length}</span></button></div></header>
+    <header class="home-header"><div class="brand"><div class="brand-mark">${ICON.logo}</div><div class="brand-text"><h1 class="home-title">ÔN THI NĂNG ĐỊNH ANHK</h1><p class="brand-sub">CACK CHKQT Tân Sơn Nhất</p></div></div><div class="home-tools"><button type="button" class="tool-btn" id="openSearch" title="Tìm kiếm câu hỏi" aria-label="Tìm kiếm câu hỏi">${ICON.search}</button><button type="button" class="tool-btn" id="openBookmarks" title="Câu hỏi đã đánh dấu" aria-label="Câu hỏi đã đánh dấu">${ICON.bookmark}<span class="tool-badge" id="bmBadge"${bookmarks.length?'':' hidden'}>${bookmarks.length}</span></button></div></header>
     <main>
     ${resume}
-    <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><span class="hero-label">MADE BY VĂN HƯNG ANQT2 – 0979809655</span><h2 id="hero-title">Ôn chắc từng câu,<br>vững vàng ngày thi.</h2><p>Bộ câu hỏi ôn thi ANSC, ANKS, ANCĐ gồm Phần Chung, Phần II–III theo từng nhóm và Phần IV–V thực hành tình huống. Có căn cứ pháp lý dưới mỗi đáp án đúng.</p></div>
+    <section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><span class="hero-label">MADE BY VĂN HƯNG ANQT2 – 0979809655</span><h2 id="hero-title">Bộ câu hỏi ôn thi ANSC · ANKS · ANCĐ</h2></div>
       ${HERO_ART}
       <div class="hero-stats"><div class="stat-box"><span class="stat-number">${total}</span><span class="stat-label">Câu trắc nghiệm</span></div><div class="stat-box"><span class="stat-number">${pracTotal}</span><span class="stat-label">Câu thực hành</span></div><div class="stat-box"><span class="stat-number">${packTotal}</span><span class="stat-label">Bộ câu hỏi</span></div><div class="stat-box"><span class="stat-number">${EXAM_COUNT}</span><span class="stat-label">Câu mỗi đề thi</span></div></div>
     </section>
     <div class="mode-grid">
-      <section class="mode-card study" aria-labelledby="study-title"><div class="mode-head"><span class="mode-icon">${ICON.book}</span><div><h3 id="study-title">Ôn theo chuyên đề</h3><p class="mode-facts">${packTotal} bộ câu hỏi, mỗi bộ khoảng 40 câu</p></div></div><p>Chọn đáp án là biết ngay đúng hay sai, kèm căn cứ pháp lý bên dưới.</p><div class="set-list">${setLinks}</div></section>
-      <section class="mode-card exam" id="exam-heading" aria-labelledby="exam-title"><div class="mode-head"><span class="mode-icon">${ICON.clock}</span><div><h3 id="exam-title">Thi thử</h3><p class="mode-facts">${EXAM_COUNT} câu trong ${EXAM_MINUTES} phút</p></div></div><p>Đề trộn ngẫu nhiên từ Phần Chung và hai phần của nhóm bạn chọn. Hết giờ, bài được nộp tự động.</p><div class="exam-picks">${examPicks}</div></section>
+      <section class="mode-card study" aria-labelledby="study-title"><div class="mode-head"><span class="mode-icon">${ICON.book}</span><div><h3 id="study-title">Ôn theo chuyên đề</h3><p class="mode-facts">${packTotal} bộ câu hỏi, mỗi bộ khoảng 40 câu</p></div></div><div class="set-list">${setLinks}</div></section>
+      <section class="mode-card exam" id="exam-heading" aria-labelledby="exam-title"><div class="mode-head"><span class="mode-icon">${ICON.clock}</span><div><h3 id="exam-title">Thi thử</h3><p class="mode-facts">${EXAM_COUNT} câu trong ${EXAM_MINUTES} phút</p></div></div><p>Câu hỏi chọn ngẫu nhiên từ phần chung và phần chuyên ngành.</p><div class="exam-picks">${examPicks}</div></section>
     </div>
     <nav class="jump-nav" aria-label="Đi nhanh"><a href="#exam-heading">Thi thử</a><a href="#grp-common">Phần Chung</a><a href="#grp-ansc">ANSC</a><a href="#grp-anks">ANKS</a><a href="#grp-ancd">ANCĐ</a><a href="#practice-heading">Thực hành</a></nav>
-    <div class="section-heading"><h2>Ba nhóm năng định</h2><p>Mỗi nhóm có phần lý thuyết và phần nội dung tại SGN riêng.</p></div>
-    <div class="category-grid">${categoryCards}</div>
     <div class="section-heading"><h2>Ôn theo phần</h2><p>Học từng bộ khoảng 40 câu · Biết đáp án và căn cứ pháp lý ngay khi chọn</p></div>
     <div class="group-head" id="grp-common" data-tone="common"><span class="group-dot">${ICON.layers}</span><h3>Phần Chung</h3><span class="group-full">Dùng chung toàn lực lượng</span></div><div class="section-list">${secCard(idx('I'),'common')}</div>
     ${groupBlocks}
