@@ -714,7 +714,7 @@ function renderSearch(raw){
   info.textContent=(total>SEARCH_LIMIT?`Có ${total} câu hỏi khớp · hiển thị ${SEARCH_LIMIT} câu đầu, hãy nhập thêm từ để thu hẹp kết quả.`:`Có ${total} câu hỏi khớp.`)+' Bấm vào câu hỏi để xem đầy đủ các phương án.';
   list.innerHTML=r.hits.slice(0,SEARCH_LIMIT).map(it=>{
     const q=it.q,ans=q.options[q.answer],open=sxOpen.has(q.id);
-    const keyHTML=ans?`<div class="review-key">Đáp án đúng: <strong>${escapeHTML(ans.letter)}.</strong> ${renderHighlighted(ans.body,ans.yellow)}</div>${legalNote(q)}`:'';
+    const keyHTML=ans?`<div class="review-key"><strong>Đáp án đúng là ${escapeHTML(ans.letter)}.</strong></div>${legalNote(q)}`:'';
     const opts=q.options.map((o,oi)=>`<div class="review-option${oi===q.answer?' correct':''}"><span class="letter">${escapeHTML(o.letter)}</span><span>${renderHighlighted(o.body,o.yellow)}</span></div>`).join('');
     return `<article class="question-card${open?' sx-open':''}" data-sx-id="${q.id}" data-tone="${toneOf(q.id)}"><div class="question-head"><div class="question-num"><span class="num-pill">${q.number}</span><span>Câu hỏi</span></div><div class="question-meta">${escapeHTML(sourceMeta(q))}</div><div class="question-tools">${bookmarkBtn(q.id)}</div></div><p class="question-text" role="button" tabindex="0" aria-expanded="${open}" title="Bấm để xem đầy đủ các phương án">${highlightHits(it,r.key)}<span class="sx-chev" aria-hidden="true">${ICON.chevron}</span></p><div class="sx-key">${keyHTML}</div><div class="sx-more"><div class="options">${opts}</div>${keyHTML}</div></article>`;
   }).join('');
@@ -842,7 +842,7 @@ function renderHome(){
       <section class="mode-card exam" id="exam-heading" aria-labelledby="exam-title"><div class="mode-head"><span class="mode-icon">${ICON.clock}</span><div><h3 id="exam-title">Thi thử</h3><p class="mode-facts">${EXAM_COUNT} câu trong ${EXAM_MINUTES} phút</p></div></div><p>Câu hỏi chọn ngẫu nhiên từ phần chung và phần chuyên ngành.</p><div class="exam-picks">${examPicks}</div></section>
     </div>
     <nav class="jump-nav" aria-label="Đi nhanh"><a href="#exam-heading">Thi thử</a><a href="#grp-common">Phần Chung</a><a href="#grp-ansc">ANSC</a><a href="#grp-anks">ANKS</a><a href="#grp-ancd">ANCĐ</a><a href="#practice-heading">Thực hành</a></nav>
-    <div class="section-heading"><h2>Ôn theo phần</h2><p>Học từng bộ khoảng 40 câu · Biết đáp án và căn cứ pháp lý ngay khi chọn</p></div>
+    <div class="section-heading"><h2>Học từng phần</h2><p>Bài trắc nghiệm có đáp án và căn cứ pháp lý</p></div>
     <div class="group-head" id="grp-common" data-tone="common"><span class="group-dot">${ICON.layers}</span><h3>Phần Chung</h3><span class="group-full">Dùng chung toàn lực lượng</span></div><div class="section-list">${secCard(idx('I'),'common')}</div>
     ${groupBlocks}
     <div class="section-heading" id="practice-heading"><h2>Thực hành tình huống</h2><p>Hướng dẫn xử lý tình huống</p></div>
@@ -993,7 +993,7 @@ function updateQuestionCard(i,q){
     const correct=selected===q.answer;
     const phrase=activeSession.responses[i]?.phrase||randomItem(correct?POSITIVE:NEGATIVE);
     const correctOpt=q.options[q.answer];
-    feedback.innerHTML=`<div class="feedback-banner ${correct?'good':'bad'}">${escapeHTML(phrase)}</div><div class="correct-line"><strong>Đáp án đúng là: ${escapeHTML(correctOpt.letter)}.</strong> ${renderHighlighted(correctOpt.body,correctOpt.yellow)}</div>${legalNote(q)}`;
+    feedback.innerHTML=`<div class="feedback-banner ${correct?'good':'bad'}">${escapeHTML(phrase)}</div><div class="correct-line"><strong>Đáp án đúng là ${escapeHTML(correctOpt.letter)}.</strong></div>${legalNote(q)}`;
   }else if(feedback){feedback.innerHTML='';}
   const nav=document.getElementById(`nav-${i}`);
   if(nav){
@@ -1136,7 +1136,7 @@ function renderReview(){
     }).join('');
     const key=q.options[q.answer];
     const phrase=activeSession.responses?.[i]?.phrase||randomItem(correct?POSITIVE:NEGATIVE);
-    return `<article class="question-card" id="question-${i}" data-q-index="${i}" data-state="${correct?'right':chosen===null?'':'wrong'}"><div class="question-head"><div class="question-num"><span class="num-pill">${i+1}</span><span>Câu hỏi</span></div><div class="question-meta">${escapeHTML(sourceMeta(q))}</div><div class="question-tools"><span class="question-status ${correct?'done':chosen===null?'':'bad'}">${status}</span>${bookmarkBtn(q.id)}</div></div><p class="question-text">${escapeHTML(q.text.replace(/^Câu\s+\d+\s*:\s*/i,''))}</p><div class="feedback-banner ${correct?'good':'bad'}">${escapeHTML(phrase)}</div><div class="options">${opts}</div><div class="review-key">Đáp án đúng: <strong>${escapeHTML(key.letter)}.</strong> ${renderHighlighted(key.body,key.yellow)}</div>${legalNote(q)}${q.explanation?`<div class="review-note"><strong>Giải thích đáp án</strong><br>${escapeHTML(q.explanation)}</div>`:''}</article>`;
+    return `<article class="question-card" id="question-${i}" data-q-index="${i}" data-state="${correct?'right':chosen===null?'':'wrong'}"><div class="question-head"><div class="question-num"><span class="num-pill">${i+1}</span><span>Câu hỏi</span></div><div class="question-meta">${escapeHTML(sourceMeta(q))}</div><div class="question-tools"><span class="question-status ${correct?'done':chosen===null?'':'bad'}">${status}</span>${bookmarkBtn(q.id)}</div></div><p class="question-text">${escapeHTML(q.text.replace(/^Câu\s+\d+\s*:\s*/i,''))}</p><div class="feedback-banner ${correct?'good':'bad'}">${escapeHTML(phrase)}</div><div class="options">${opts}</div><div class="review-key"><strong>Đáp án đúng là ${escapeHTML(key.letter)}.</strong></div>${legalNote(q)}${q.explanation?`<div class="review-note"><strong>Giải thích đáp án</strong><br>${escapeHTML(q.explanation)}</div>`:''}</article>`;
   }).join('');
   const answered=activeSession.answers.filter(x=>x!==null && x!==undefined).length;
   app.innerHTML=`<div class="session-page" data-tone="${sessionTone()}">${makeTopbar('Xem lại đáp án',`${r.correct}/${r.total} câu đúng · ${r.score.toFixed(1)} điểm`,answered,r.total,'review')}${renderNav(questions,activeSession.answers,'review')}<main class="question-main" id="questionMain">${cards}</main></div>`;
