@@ -665,7 +665,7 @@ function buildPackages(){
     let cursor=0;const packs=[];
     for(let i=0;i<count;i++){
       const size=base+(i<rem?1:0),qs=section.questions.slice(cursor,cursor+size);
-      packs.push({id:`${section.id}-g${i+1}`,sectionIndex:si,index:i+1,total:count,title:`${section.label} · Bộ ${i+1}`,from:qs[0].number,to:qs[qs.length-1].number,questions:qs});
+      packs.push({id:`${section.id}-g${i+1}`,sectionIndex:si,index:i+1,total:count,title:`${section.label} · Tập ${i+1}`,from:qs[0].number,to:qs[qs.length-1].number,questions:qs});
       cursor+=size;
     }
     return packs;
@@ -872,7 +872,7 @@ function startLearning(packageId){
   viOn.clear();
   const pack=getPackageById(packageId);if(!pack)return;
   const section=BANK[pack.sectionIndex];
-  activeSession={phase:'inprogress',mode:'learn',sessionTitle:`${section.title} · Bộ ${pack.index}`,packageId:pack.id,questionIds:pack.questions.map(q=>q.id),answers:pack.questions.map(()=>null),responses:pack.questions.map(()=>null),startedAt:Date.now(),deadline:null,submitted:false};
+  activeSession={phase:'inprogress',mode:'learn',sessionTitle:`${section.title} · Tập ${pack.index}`,packageId:pack.id,questionIds:pack.questions.map(q=>q.id),answers:pack.questions.map(()=>null),responses:pack.questions.map(()=>null),startedAt:Date.now(),deadline:null,submitted:false};
   renderSession();
 }
 function startExam(gid){
